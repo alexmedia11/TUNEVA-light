@@ -1,0 +1,990 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1"
+  >
+
+  <meta name="theme-color" content="#faf8ff">
+  <meta name="robots" content="noindex, nofollow">
+
+  <title>TUNEVA | Checkout</title>
+
+  <!-- Squad checkout -->
+  <script
+    defer
+    src="https://checkout.squadco.com/widget/squad.min.js"
+  ></script>
+
+  <style>
+    /* ================================================
+       1. COLOURS AND BASE STYLES
+    ================================================ */
+
+    :root {
+      --background: #faf8ff;
+      --surface: #ffffff;
+      --text: #201732;
+      --muted: #776e86;
+      --purple: #7137ce;
+      --purple-dark: #5825aa;
+      --purple-light: #f1eafa;
+      --border: #eae3f2;
+      --green: #148456;
+      --radius: 26px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--text);
+      background:
+        radial-gradient(
+          ellipse at top left,
+          #eee4ff 0,
+          transparent 45%
+        ),
+        var(--background);
+      font-family: Inter, Arial, sans-serif;
+      line-height: 1.6;
+    }
+
+    a {
+      color: var(--purple);
+      text-decoration: none;
+    }
+
+    button,
+    textarea {
+      font: inherit;
+    }
+
+    button,
+    a {
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    :focus-visible {
+      outline: 3px solid #b793ed;
+      outline-offset: 4px;
+    }
+
+    /* ================================================
+       2. HEADER AND PAGE LAYOUT
+    ================================================ */
+
+    header {
+      border-bottom: 1px solid var(--border);
+      background: rgba(255, 255, 255, .8);
+    }
+
+    .header-inner {
+      max-width: 1120px;
+      min-height: 78px;
+      margin: auto;
+      padding: 16px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .brand {
+      color: var(--text);
+      font-size: 25px;
+      font-weight: 900;
+      letter-spacing: -1.3px;
+    }
+
+    .brand span {
+      color: var(--purple);
+    }
+
+    .back-link {
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    main {
+      width: min(1060px, calc(100% - 40px));
+      margin: 64px auto;
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: .9fr 1.1fr;
+      gap: 64px;
+      align-items: center;
+    }
+
+    .eyebrow {
+      color: var(--purple);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 18px 0;
+      font-size: clamp(38px, 5vw, 60px);
+      line-height: 1.08;
+      letter-spacing: -2.5px;
+    }
+
+    h1 span {
+      color: var(--purple);
+    }
+
+    h2 {
+      margin: 0 0 10px;
+      font-size: 26px;
+      line-height: 1.2;
+      letter-spacing: -.8px;
+    }
+
+    p {
+      margin: 0 0 16px;
+    }
+
+    .muted {
+      color: var(--muted);
+    }
+
+    .intro-description {
+      max-width: 330px;
+    }
+
+    .steps {
+      margin-top: 32px;
+      display: grid;
+      gap: 15px;
+      font-size: 14px;
+    }
+
+    .steps div {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+    }
+
+    .step-number {
+      display: grid;
+      place-items: center;
+      width: 34px;
+      height: 34px;
+      border: 1px solid var(--border);
+      border-radius: 50%;
+      background: white;
+      color: var(--purple);
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    /* ================================================
+       3. CHECKOUT CARD
+    ================================================ */
+
+    .card {
+      padding: 34px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--surface);
+      box-shadow: 0 24px 70px rgba(65, 35, 106, .08);
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 25px;
+    }
+
+    .badge {
+      border-radius: 30px;
+      padding: 6px 11px;
+      color: var(--purple);
+      background: var(--purple-light);
+      font-size: 10px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .summary {
+      padding: 22px;
+      background: #fcfaff;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+    }
+
+    .row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 20px;
+      padding: 9px 0;
+      font-size: 13px;
+    }
+
+    .row span {
+      color: var(--muted);
+    }
+
+    .row strong {
+      text-align: right;
+      overflow-wrap: anywhere;
+      max-width: 65%;
+    }
+
+    .total {
+      border-top: 1px solid var(--border);
+      margin-top: 15px;
+      padding-top: 20px;
+    }
+
+    .amount {
+      display: block;
+      margin-top: 3px;
+      font-size: 37px;
+      font-weight: 850;
+      letter-spacing: -1.5px;
+    }
+
+    .button {
+      width: 100%;
+      min-height: 54px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 14px 18px;
+      border: 0;
+      border-radius: 14px;
+      cursor: pointer;
+      background: var(--purple);
+      color: white;
+      font-weight: 750;
+      font-size: 14px;
+      text-align: center;
+      transition: background .2s, transform .2s;
+    }
+
+    .button:hover {
+      background: var(--purple-dark);
+      transform: translateY(-1px);
+    }
+
+    .button:disabled {
+      opacity: .55;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .button.secondary {
+      background: var(--purple-light);
+      color: var(--purple);
+    }
+
+    .button.whatsapp {
+      background: #e9f8f0;
+      color: #146c46;
+    }
+
+    .pay-button {
+      margin-top: 24px;
+    }
+
+    .small {
+      font-size: 12px;
+    }
+
+    .center {
+      text-align: center;
+    }
+
+    .status {
+      font-size: 13px;
+      color: var(--muted);
+      margin-top: 15px;
+      overflow-wrap: anywhere;
+    }
+
+    .reference {
+      font-size: 11px;
+      color: var(--muted);
+      overflow-wrap: anywhere;
+    }
+
+    /* ================================================
+       4. AFTER-PAYMENT CHOICES
+    ================================================ */
+
+    .success-icon {
+      display: grid;
+      place-items: center;
+      width: 62px;
+      height: 62px;
+      margin-bottom: 23px;
+      border-radius: 20px;
+      color: var(--green);
+      background: #e9f8f0;
+      font-size: 28px;
+    }
+
+    .choices {
+      display: grid;
+      gap: 12px;
+      margin-top: 25px;
+    }
+
+    .instructions {
+      padding: 20px;
+      margin-top: 20px;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      background: #fcfaff;
+    }
+
+    .instructions h3 {
+      margin: 0 0 8px;
+      font-size: 17px;
+    }
+
+    textarea {
+      width: 100%;
+      padding: 13px;
+      margin: 10px 0;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: white;
+      color: var(--text);
+      font-size: 12px;
+      resize: vertical;
+    }
+
+    footer {
+      padding: 25px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    @media (max-width: 760px) {
+      main {
+        margin: 30px auto;
+      }
+
+      .layout {
+        grid-template-columns: 1fr;
+        gap: 28px;
+      }
+
+      h1 {
+        font-size: 40px;
+      }
+
+      .steps {
+        display: none;
+      }
+
+      .card {
+        padding: 24px;
+      }
+
+      .intro-description {
+        max-width: none;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      * {
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <div class="header-inner">
+      <a class="brand" href="index.html">
+        TUNE<span>VA</span>
+      </a>
+
+      <a class="back-link" href="signup.html">
+        ← Your details
+      </a>
+    </div>
+  </header>
+
+  <main>
+    <div class="layout">
+      <section>
+        <div class="eyebrow">Your next step</div>
+
+        <h1>
+          Your journey.<br>
+          <span>Starts here.</span>
+        </h1>
+
+        <p class="muted intro-description">
+          Review your selected plan and complete your payment.
+        </p>
+
+        <div class="steps">
+          <div>
+            <span class="step-number">01</span>
+            Review your details
+          </div>
+
+          <div>
+            <span class="step-number">02</span>
+            Pay through Squad
+          </div>
+
+          <div>
+            <span class="step-number">03</span>
+            Continue after payment
+          </div>
+        </div>
+      </section>
+
+      <!-- Missing registration -->
+      <section id="missingPanel" class="card" hidden>
+        <h2>Start with your details</h2>
+
+        <p class="muted">
+          Complete signup to select your plan.
+        </p>
+
+        <a href="signup.html" class="button">
+          Continue to signup
+        </a>
+      </section>
+
+      <!-- Checkout -->
+      <section id="checkoutPanel" class="card" hidden>
+        <div class="card-top">
+          <div>
+            <div class="eyebrow">Checkout</div>
+            <h2>Review your plan</h2>
+          </div>
+
+          <span class="badge">STEP 02</span>
+        </div>
+
+        <div class="summary">
+          <div class="row">
+            <span>Name</span>
+            <strong id="customerName"></strong>
+          </div>
+
+          <div class="row">
+            <span>Email</span>
+            <strong id="customerEmail"></strong>
+          </div>
+
+          <div class="row">
+            <span>Phone</span>
+            <strong id="customerPhone"></strong>
+          </div>
+
+          <div class="row">
+            <span>Selected plan</span>
+            <strong id="customerPlan"></strong>
+          </div>
+
+          <div class="total">
+            <span class="small muted">Total to pay</span>
+            <strong id="customerAmount" class="amount"></strong>
+          </div>
+        </div>
+
+        <button
+          id="payButton"
+          class="button pay-button"
+          type="button"
+        >
+          Pay & continue
+        </button>
+
+        <p
+          id="checkoutStatus"
+          class="status"
+          role="status"
+          aria-live="polite"
+        ></p>
+
+        <p id="checkoutReference" class="reference"></p>
+
+        <p class="small muted center">
+          Payments processed by Squad.
+        </p>
+      </section>
+
+      <!-- Only displayed after Squad's success callback -->
+      <section
+        id="nextPanel"
+        class="card"
+        tabindex="-1"
+        hidden
+      >
+        <div class="success-icon" aria-hidden="true">✓</div>
+
+        <div class="eyebrow">Next step</div>
+        <h2>Continue to the next page</h2>
+
+        <p class="muted">
+          Choose your preferred app to complete your registration.
+        </p>
+
+        <p id="successReference" class="reference"></p>
+
+        <div class="choices">
+          <a id="whatsappLink" class="button whatsapp">
+            Continue on WhatsApp
+          </a>
+
+          <button
+            id="telegramButton"
+            class="button"
+            type="button"
+          >
+            Continue on Telegram
+          </button>
+        </div>
+
+        <p class="small muted" style="margin-top: 15px;">
+          On WhatsApp, review the prepared message and tap Send.
+        </p>
+
+        <div id="telegramInstructions" class="instructions" hidden>
+          <h3>Send your proof to Coach CHI</h3>
+
+          <p class="small muted">
+            Open Telegram and send your payment receipt or
+            screenshot, together with the details below.
+          </p>
+
+          <label class="small" for="telegramMessage">
+            Your registration details
+          </label>
+
+          <textarea
+            id="telegramMessage"
+            rows="8"
+            readonly
+          ></textarea>
+
+          <button
+            id="copyButton"
+            class="button secondary"
+            type="button"
+          >
+            Copy details
+          </button>
+
+          <a
+            id="telegramLink"
+            class="button"
+            style="margin-top: 10px;"
+            hidden
+          >
+            Open Coach CHI’s Telegram
+          </a>
+
+          <p
+            id="telegramStatus"
+            class="status"
+            role="status"
+          ></p>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    © <span id="year"></span> TUNEVA
+  </footer>
+
+  <script>
+    (() => {
+      "use strict";
+
+      /* ================================================
+         1. EDIT YOUR SETTINGS HERE
+      ================================================ */
+
+      const CONFIG = {
+        publicKey:
+          "pk_ea0f01996998fb685b12c602629a66a11b5726a0",
+
+        // Number from your example. No + or spaces.
+        whatsappNumber: "2347064396675",
+
+        // IMPORTANT: replace with Coach CHI's username.
+        // Example: "CoachChi"
+        // Do not include @ or https://t.me/
+        telegramUsername: "coachharmony",
+
+        plans: {
+          pro: {
+            name: "TUNEVA Pro",
+            amount: 9000
+          },
+
+          max: {
+            name: "TUNEVA Max",
+            amount: 14000
+          }
+        }
+      };
+
+      /* ================================================
+         2. PAGE HELPERS
+      ================================================ */
+
+      const $ = (id) => document.getElementById(id);
+
+      const PAYMENT_KEY = "tuneva-inline-payment-v3";
+
+      const formatMoney = (amount) =>
+        new Intl.NumberFormat("en-NG", {
+          style: "currency",
+          currency: "NGN",
+          maximumFractionDigits: 0
+        }).format(amount);
+
+      let customer = null;
+      let payment = null;
+      let busy = false;
+
+      $("year").textContent = new Date().getFullYear();
+
+      function setBusy(value) {
+        busy = value;
+        $("payButton").disabled = value;
+
+        $("payButton").textContent = value
+          ? "Opening checkout…"
+          : "Pay & continue";
+      }
+
+      function savePayment() {
+        sessionStorage.setItem(
+          PAYMENT_KEY,
+          JSON.stringify(payment)
+        );
+      }
+
+      function createReference() {
+        const bytes = new Uint8Array(16);
+        crypto.getRandomValues(bytes);
+
+        return "PAY" + Array.from(
+          bytes,
+          (byte) => byte.toString(16).padStart(2, "0")
+        ).join("");
+      }
+
+      /* ================================================
+         3. LOAD DETAILS FROM YOUR EXISTING SIGNUP PAGE
+      ================================================ */
+
+      try {
+        customer = JSON.parse(
+          sessionStorage.getItem("tuneva-request") || "null"
+        );
+
+        payment = JSON.parse(
+          sessionStorage.getItem(PAYMENT_KEY) || "null"
+        );
+      } catch {
+        $("missingPanel").hidden = false;
+        return;
+      }
+
+      const validPlan =
+        customer &&
+        Object.prototype.hasOwnProperty.call(
+          CONFIG.plans,
+          customer.plan
+        );
+
+      const validDetails =
+        customer &&
+        typeof customer.name === "string" &&
+        customer.name.trim().length >= 2 &&
+        typeof customer.email === "string" &&
+        /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(customer.email) &&
+        typeof customer.phone === "string" &&
+        /^[+0-9 ()-]{7,25}$/.test(customer.phone);
+
+      if (!validPlan || !validDetails) {
+        $("missingPanel").hidden = false;
+        return;
+      }
+
+      const plan = CONFIG.plans[customer.plan];
+
+      const fingerprint = JSON.stringify([
+        customer.name,
+        customer.email,
+        customer.phone,
+        customer.plan
+      ]);
+
+      // Only restore a session belonging to these details.
+      if (
+        !payment ||
+        payment.fingerprint !== fingerprint ||
+        !Array.isArray(payment.references)
+      ) {
+        payment = {
+          fingerprint,
+          references: [],
+          reportedSuccess: false
+        };
+      }
+
+      $("customerName").textContent = customer.name;
+      $("customerEmail").textContent = customer.email;
+      $("customerPhone").textContent = customer.phone;
+      $("customerPlan").textContent = plan.name;
+      $("customerAmount").textContent = formatMoney(plan.amount);
+
+      /* ================================================
+         4. PREPARED MESSAGE
+      ================================================ */
+
+      function preparedMessage() {
+        return [
+          "Hello Coach CHI 👋",
+          "",
+          "I have completed checkout for my TUNEVA registration.",
+          "",
+          `Name: ${customer.name}`,
+          `Email: ${customer.email}`,
+          `Phone: ${customer.phone}`,
+          `Plan: ${plan.name}`,
+          `Amount: ${formatMoney(plan.amount)}`,
+          `Payment reference: ${payment.successReference}`,
+          "",
+          "Please confirm my payment and assist with the next step.",
+          "I can attach my payment proof here."
+        ].join("\n");
+      }
+
+      /* ================================================
+         5. SHOW WHATSAPP / TELEGRAM CHOICES
+         This is a browser handoff, not server verification.
+      ================================================ */
+
+      function showChoices(moveFocus = false) {
+        $("checkoutPanel").hidden = true;
+        $("nextPanel").hidden = false;
+
+        $("successReference").textContent =
+          `Payment reference: ${payment.successReference}`;
+
+        $("whatsappLink").href =
+          `https://wa.me/${CONFIG.whatsappNumber}` +
+          `?text=${encodeURIComponent(preparedMessage())}`;
+
+        $("telegramMessage").value = preparedMessage();
+
+        if (moveFocus) {
+          $("nextPanel").focus();
+        }
+      }
+
+      $("telegramButton").addEventListener("click", () => {
+        $("telegramInstructions").hidden = false;
+
+        const username = CONFIG.telegramUsername.trim()
+          .replace(/^@/, "");
+
+        if (/^[A-Za-z0-9_]{5,32}$/.test(username)) {
+          $("telegramLink").href =
+            `https://t.me/${username}`;
+
+          $("telegramLink").hidden = false;
+          $("telegramStatus").textContent = "";
+        } else {
+          $("telegramStatus").textContent =
+            "Telegram is currently unavailable. " +
+            "Please continue on WhatsApp.";
+        }
+
+        $("telegramInstructions").scrollIntoView({
+          block: "nearest"
+        });
+      });
+
+      $("copyButton").addEventListener("click", async () => {
+        try {
+          await navigator.clipboard.writeText(
+            $("telegramMessage").value
+          );
+
+          $("telegramStatus").textContent =
+            "Copied. Paste these details into Coach CHI’s chat " +
+            "and attach your payment proof.";
+        } catch {
+          $("telegramMessage").focus();
+          $("telegramMessage").select();
+
+          $("telegramStatus").textContent =
+            "Your details are selected. Copy them and paste " +
+            "them into Coach CHI’s chat.";
+        }
+      });
+
+      /* ================================================
+         6. OPEN SQUAD
+      ================================================ */
+
+      $("payButton").addEventListener("click", () => {
+        if (busy || payment.reportedSuccess) return;
+
+        // Squad's documented constructor uses lowercase s.
+        if (typeof window.squad !== "function") {
+          $("checkoutStatus").textContent =
+            "Checkout could not load. Check your internet " +
+            "connection and refresh this page.";
+          return;
+        }
+
+        if (payment.references.length > 0) {
+          const retry = window.confirm(
+            "If you already paid or were debited, do not pay again. " +
+            "Keep your reference and check the transaction in Squad. " +
+            "Continue with a new checkout only if no payment was made."
+          );
+
+          if (!retry) return;
+        }
+
+        const reference = createReference();
+        payment.references.push(reference);
+
+        // Save before checkout so the reference survives a reload.
+        try {
+          savePayment();
+        } catch {
+          payment.references.pop();
+
+          $("checkoutStatus").textContent =
+            "Please allow browser storage before continuing.";
+          return;
+        }
+
+        $("checkoutReference").textContent =
+          `Reference: ${reference}`;
+
+        setBusy(true);
+        $("checkoutStatus").textContent =
+          "Preparing your payment…";
+
+        try {
+          const checkout = new window.squad({
+            key: CONFIG.publicKey,
+
+            email: customer.email,
+            customer_name: customer.name,
+
+            amount: Math.round(plan.amount * 100),
+            currency_code: "NGN",
+            transaction_ref: reference,
+            pass_charge: false,
+
+            // The plan name is not sent in metadata.
+            metadata: {
+              phone_number: customer.phone
+            },
+
+            onLoad: () => {
+              $("checkoutStatus").textContent =
+                "Complete your payment in the Squad window.";
+            },
+
+            onClose: () => {
+              setBusy(false);
+
+              if (!payment.reportedSuccess) {
+                // Closing checkout does not prove no debit occurred.
+                $("checkoutStatus").textContent =
+                  "Checkout closed. If you were debited, " +
+                  "keep your reference and avoid paying again.";
+              }
+            },
+
+            onSuccess: () => {
+              setBusy(false);
+
+              // Do not treat this browser flag as verified payment.
+              payment.reportedSuccess = true;
+              payment.successReference = reference;
+
+              try {
+                savePayment();
+              } catch {
+                // Still allow the current-page handoff.
+                console.warn(
+                  "Payment handoff could not be saved in this tab."
+                );
+              }
+
+              showChoices(true);
+            }
+          });
+
+          checkout.setup();
+          checkout.open();
+        } catch (error) {
+          console.error("Squad checkout error:", error);
+          setBusy(false);
+
+          $("checkoutStatus").textContent =
+            "Checkout could not open. Please refresh and try again. " +
+            "If you were debited, do not repeat the payment.";
+        }
+      });
+
+      /* ================================================
+         7. RESTORE THE PAGE AFTER REFRESH
+      ================================================ */
+
+      if (
+        payment.reportedSuccess &&
+        typeof payment.successReference === "string"
+      ) {
+        showChoices();
+      } else {
+        $("checkoutPanel").hidden = false;
+
+        if (payment.references.length) {
+          $("checkoutReference").textContent =
+            "Previous reference: " +
+            payment.references[payment.references.length - 1];
+
+          $("checkoutStatus").textContent =
+            "An earlier checkout was started. " +
+            "If you were debited, do not pay again.";
+        }
+      }
+    })();
+  </script>
+</body>
+</html>

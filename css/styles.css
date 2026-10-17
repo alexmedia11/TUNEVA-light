@@ -1,0 +1,1523 @@
+/* =========================================================
+   TUNEVA — COMPLETE LIGHT THEME
+
+   CONTENTS
+   01. Theme settings
+   02. Base styles
+   03. Typography
+   04. Shared layouts
+   05. Buttons and links
+   06. Header and navigation
+   07. Homepage hero
+   08. Feature cards and flyers
+   09. Video players
+   10. Language section
+   11. Image-and-text sections
+   12. Membership plans
+   13. Welcome bonus
+   14. Withdrawal information
+   15. Frequently asked questions
+   16. Final call to action
+   17. Footer
+   18. Signup and payment pages
+   19. Tablet layout
+   20. Mobile layout
+   21. Small phones
+   22. Reduced-motion accessibility
+
+   This stylesheet is for the updated homepage containing:
+   .hero-photo, .media-poster, .video-grid and .media-split.
+
+   Images and videos are added in HTML.
+   This CSS controls their appearance and layout.
+   ========================================================= */
+
+
+/* =========================================================
+   01. THEME SETTINGS
+   Edit these values to customise the whole website.
+   ========================================================= */
+
+:root {
+  /* Main colours */
+  --paper: #f8f7f4;
+  --white: #ffffff;
+  --ink: #282335;
+  --muted: #6e6879;
+
+  /* Brand colours */
+  --accent: #7045ad;
+  --accent-hover: #5c348f;
+  --lavender: #eee7f8;
+  --lavender-soft: #f7f2fc;
+
+  /* Borders and surfaces */
+  --line: #e4dfe9;
+  --accent-line: #d6c9e8;
+  --input-background: #fcfbfd;
+  --header-background: rgba(248, 247, 244, 0.96);
+  --video-background: #eee8f5;
+
+  /* Supporting colours */
+  --green-surface: #f0f3ee;
+  --green-line: #dfe4db;
+  --green-text: #50714f;
+
+  /* Fonts */
+  --font-body: "Segoe UI", Arial, sans-serif;
+
+  /* Layout */
+  --site-width: 1500px;
+  --form-width: 1100px;
+  --page-gutter: 6%;
+  --section-space: 90px;
+  --header-height: 88px;
+
+  /* Rounded corners */
+  --radius-small: 10px;
+  --radius-medium: 16px;
+  --radius: 22px;
+  --radius-large: 30px;
+  --radius-pill: 999px;
+
+  /* Shadows */
+  --shadow-card: 0 12px 35px rgba(65, 40, 85, 0.05);
+  --shadow-hero: 0 18px 45px rgba(65, 40, 85, 0.08);
+  --shadow-button: 0 6px 18px rgba(112, 69, 173, 0.12);
+}
+
+
+/* =========================================================
+   02. BASE STYLES
+   ========================================================= */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--header-height) + 20px);
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+button {
+  border: 0;
+}
+
+button,
+summary {
+  cursor: pointer;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+video {
+  display: block;
+  max-width: 100%;
+}
+
+figure {
+  margin: 0;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 5px;
+}
+
+::selection {
+  background: var(--lavender);
+  color: var(--ink);
+}
+
+
+/* =========================================================
+   03. TYPOGRAPHY
+   ========================================================= */
+
+h1,
+h2,
+h3 {
+  margin: 0;
+  font-weight: 600;
+}
+
+h1 {
+  margin: 24px 0;
+  font-size: clamp(48px, 5.4vw, 80px);
+  line-height: 1.07;
+  letter-spacing: -2px;
+}
+
+h2 {
+  margin-top: 14px;
+  font-size: clamp(34px, 3.7vw, 52px);
+  line-height: 1.16;
+  letter-spacing: -2px;
+}
+
+h3 {
+  margin: 12px 0;
+  font-size: 24px;
+  line-height: 1.3;
+  letter-spacing: -0.8px;
+}
+
+p {
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.85;
+}
+
+em {
+  color: var(--accent);
+  font-style: normal;
+}
+
+.eyebrow {
+  color: var(--accent);
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 1.8;
+  letter-spacing: 2px;
+}
+
+.eyebrow i {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  margin-right: 8px;
+  background: var(--accent);
+  border-radius: 50%;
+}
+
+.fineprint {
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.8;
+}
+
+
+/* =========================================================
+   04. SHARED LAYOUTS
+   ========================================================= */
+
+.section {
+  width: 100%;
+  max-width: var(--site-width);
+  margin: 0 auto;
+  padding: var(--section-space) var(--page-gutter);
+}
+
+.section-top {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 45px;
+  margin-bottom: 40px;
+}
+
+.section-top > p {
+  max-width: 370px;
+  margin: 0;
+  font-size: 14px;
+}
+
+/* Prevent long content from stretching grid columns. */
+.hero > *,
+.features > *,
+.plans > *,
+.video-grid > *,
+.media-split > *,
+.faq > *,
+.flow-layout > * {
+  min-width: 0;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 25px;
+  margin-top: 30px;
+}
+
+
+/* =========================================================
+   05. BUTTONS AND LINKS
+
+   .gold is retained because your HTML already uses it.
+   Its colour comes from --accent, which is violet.
+   ========================================================= */
+
+.button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 28px;
+  padding: 17px 25px;
+  border-radius: var(--radius-pill);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.5;
+  text-align: left;
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease,
+    background-color 0.2s ease;
+}
+
+.button:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-button);
+}
+
+.button.gold {
+  background: var(--accent);
+  color: var(--white);
+}
+
+.button.gold:hover {
+  background: var(--accent-hover);
+}
+
+.button.outline {
+  border: 1px solid var(--accent-line);
+  background: var(--white);
+  color: var(--accent);
+}
+
+.button.outline:hover {
+  background: var(--lavender-soft);
+}
+
+.media-cta {
+  max-width: 290px;
+  margin-top: 25px;
+}
+
+.text-link {
+  display: inline-block;
+  padding-bottom: 4px;
+  border-bottom: 1px solid var(--accent-line);
+  color: var(--accent);
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.text-link:hover {
+  color: var(--accent-hover);
+  border-bottom-color: var(--accent);
+}
+
+.play {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+}
+
+.play span {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 38px;
+  height: 38px;
+  border: 1px solid var(--accent-line);
+  border-radius: 50%;
+  color: var(--accent);
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+
+/* =========================================================
+   06. HEADER AND NAVIGATION
+   ========================================================= */
+
+header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  height: var(--header-height);
+  padding: 0 var(--page-gutter);
+  border-bottom: 1px solid var(--line);
+  background: var(--header-background);
+  backdrop-filter: blur(16px);
+}
+
+.wordmark {
+  flex-shrink: 0;
+  font-size: 30px;
+  font-weight: 800;
+  letter-spacing: -1.5px;
+  white-space: nowrap;
+}
+
+.bolt {
+  color: var(--accent);
+  font-size: 39px;
+  vertical-align: middle;
+}
+
+.dot {
+  color: var(--accent);
+}
+
+header nav {
+  display: flex;
+  gap: 32px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+header nav a:hover {
+  color: var(--accent);
+}
+
+.nav-cta {
+  flex-shrink: 0;
+  padding: 13px 22px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-pill);
+  background: var(--white);
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.nav-cta:hover {
+  border-color: var(--accent-line);
+  color: var(--accent);
+}
+
+.nav-cta span {
+  margin-left: 18px;
+}
+
+
+/* =========================================================
+   07. HOMEPAGE HERO
+   ========================================================= */
+
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 55px;
+  max-width: var(--site-width);
+  margin: 0 auto;
+  padding: 75px var(--page-gutter) 70px;
+}
+
+.hero-content > p {
+  max-width: 430px;
+  font-size: 17px;
+}
+
+.hero-foot {
+  margin-top: 35px;
+  color: var(--muted);
+  font-size: 9px;
+  line-height: 1.8;
+  letter-spacing: 1.3px;
+}
+
+/* Original TUNEVA hero image */
+.hero-photo {
+  width: 100%;
+  max-width: 510px;
+  margin: 0 auto;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 26px;
+  background: var(--white);
+  box-shadow: var(--shadow-hero);
+}
+
+.hero-photo img {
+  width: 100%;
+  height: auto;
+  border-radius: 17px;
+}
+
+.hero-photo figcaption {
+  padding: 15px 8px 5px;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.6;
+  text-align: center;
+}
+
+/* Slim strip beneath the hero */
+.ribbon {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  padding: 26px var(--page-gutter);
+  border-block: 1px solid var(--line);
+  background: var(--white);
+  font-size: 10px;
+  line-height: 1.6;
+  letter-spacing: 0.8px;
+}
+
+.ribbon span {
+  color: var(--muted);
+}
+
+.ribbon b {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+
+/* =========================================================
+   08. FEATURE CARDS AND FLYERS
+   Tap Tap, Language Earn and Listen & Earn
+   ========================================================= */
+
+.features {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: start;
+  gap: 22px;
+}
+
+.feature {
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--white);
+}
+
+/* Full image is displayed without cropping its text. */
+.media-poster {
+  display: block;
+  overflow: hidden;
+  margin: 12px 12px 0;
+  border-radius: 15px;
+  background: var(--lavender);
+}
+
+.media-poster img {
+  width: 100%;
+  height: auto;
+}
+
+.feature-body {
+  padding: 25px 26px 30px;
+}
+
+.feature-body p {
+  margin-bottom: 0;
+  font-size: 13px;
+}
+
+.feature-body .text-link {
+  margin-top: 20px;
+}
+
+
+/* =========================================================
+   09. VIDEO PLAYERS
+   Each video has its own visible player.
+   ========================================================= */
+
+.media-section {
+  border-radius: var(--radius-large);
+  background: #f1edf7;
+}
+
+.video-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: start;
+  gap: 22px;
+}
+
+.video-card {
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: var(--white);
+  scroll-margin-top: calc(var(--header-height) + 20px);
+}
+
+.video-frame {
+  padding: 10px 10px 0;
+}
+
+.video-frame video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 4;
+  object-fit: contain;
+  border-radius: 12px;
+  background: var(--video-background);
+}
+
+.video-info {
+  padding: 24px;
+}
+
+.video-info h3 {
+  font-size: 22px;
+}
+
+.video-info p {
+  margin: 10px 0 18px;
+  font-size: 13px;
+}
+
+
+/* =========================================================
+   10. LANGUAGE SECTION
+   ========================================================= */
+
+.statement {
+  padding: 65px var(--page-gutter);
+  background: var(--lavender);
+  text-align: center;
+}
+
+.statement > span {
+  color: #6b577b;
+  font-size: 10px;
+  line-height: 1.8;
+  letter-spacing: 1.6px;
+}
+
+.languages {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 25px;
+}
+
+.languages span {
+  padding: 10px 19px;
+  border: 1px solid var(--accent-line);
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.6);
+  color: #685575;
+  font-size: 12px;
+}
+
+
+/* =========================================================
+   11. IMAGE-AND-TEXT SECTIONS
+   Currency, bonus and withdrawal flyers
+   ========================================================= */
+
+.media-split {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: center;
+  gap: 65px;
+}
+
+.standalone-flyer {
+  display: block;
+  width: 100%;
+  max-width: 490px;
+  margin: 0 auto;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  background: var(--white);
+  box-shadow: var(--shadow-card);
+}
+
+.standalone-flyer img {
+  width: 100%;
+  height: auto;
+  border-radius: 15px;
+}
+
+.conversion-card {
+  margin: 25px 0;
+  padding: 25px;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--white);
+}
+
+.conversion-card > span {
+  color: var(--accent);
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 1.8;
+  letter-spacing: 1.5px;
+}
+
+.conversion-card strong {
+  display: block;
+  margin: 15px 0;
+  font-size: clamp(26px, 3vw, 38px);
+  font-weight: 600;
+  letter-spacing: -1px;
+}
+
+.conversion-card p {
+  margin-bottom: 0;
+  font-size: 12px;
+}
+
+
+/* =========================================================
+   12. MEMBERSHIP PLANS
+   ========================================================= */
+
+.plans {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: 26px;
+}
+
+.plan {
+  padding: 35px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--white);
+}
+
+.plan.max {
+  border: 2px solid #aa8acc;
+  background: var(--lavender-soft);
+}
+
+.plan-flyer {
+  display: block;
+  overflow: hidden;
+  margin-bottom: 28px;
+  border-radius: 15px;
+}
+
+.plan-flyer img {
+  width: 100%;
+  height: auto;
+}
+
+.plan-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+}
+
+.plan-heading span:last-child {
+  font-size: 28px;
+}
+
+.plan > p {
+  font-size: 13px;
+}
+
+.price {
+  margin: 25px 0;
+  font-size: 50px;
+  line-height: 1.2;
+  letter-spacing: -2px;
+}
+
+.price small {
+  display: inline-block;
+  margin-left: 12px;
+  color: var(--muted);
+  font-size: 12px;
+  letter-spacing: 0;
+}
+
+/* Shared detail rows: plans and payment summaries */
+.plan dl > div,
+.flow dl > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 15px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.plan dt,
+.flow dt {
+  color: var(--muted);
+}
+
+.plan dd,
+.flow dd {
+  margin: 0;
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+
+
+/* =========================================================
+   13. WELCOME BONUS
+   ========================================================= */
+
+.bonus-numbers {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 35px;
+  padding: 25px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.bonus-numbers strong {
+  font-size: 50px;
+  font-weight: 500;
+  letter-spacing: -2px;
+}
+
+.bonus-numbers strong span {
+  margin-left: 6px;
+  color: var(--accent);
+  font-size: 22px;
+  letter-spacing: 0;
+}
+
+.bonus-numbers p {
+  font-size: 11px;
+}
+
+
+/* =========================================================
+   14. WITHDRAWAL INFORMATION
+   ========================================================= */
+
+.withdraw-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 25px;
+}
+
+.withdraw-grid > div {
+  min-width: 0;
+  padding: 25px;
+  border: 1px solid var(--green-line);
+  border-radius: 17px;
+  background: var(--white);
+}
+
+.withdraw-grid span {
+  display: block;
+  color: var(--green-text);
+  font-size: 9px;
+  line-height: 1.8;
+  letter-spacing: 1.2px;
+}
+
+.withdraw-grid strong {
+  display: block;
+  margin: 15px 0 8px;
+  font-size: 31px;
+  font-weight: 500;
+  line-height: 1.3;
+}
+
+.withdraw-grid small {
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.7;
+}
+
+.withdraw-grid .wide {
+  grid-column: 1 / -1;
+}
+
+
+/* =========================================================
+   15. FREQUENTLY ASKED QUESTIONS
+   ========================================================= */
+
+.faq {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+  gap: 8%;
+}
+
+.questions details {
+  padding: 22px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.questions summary {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  font-size: 15px;
+  line-height: 1.6;
+  list-style: none;
+}
+
+.questions summary::-webkit-details-marker {
+  display: none;
+}
+
+.questions summary::after {
+  content: "+";
+  flex-shrink: 0;
+  color: var(--accent);
+  font-size: 20px;
+}
+
+.questions details[open] summary::after {
+  content: "−";
+}
+
+.questions details p {
+  margin-bottom: 0;
+  font-size: 13px;
+}
+
+
+/* =========================================================
+   16. FINAL CALL TO ACTION
+   ========================================================= */
+
+.join {
+  padding: 75px var(--page-gutter);
+  background: var(--lavender);
+  text-align: center;
+}
+
+.join h2 {
+  font-size: clamp(43px, 5vw, 68px);
+}
+
+.join .button {
+  width: 100%;
+  max-width: 290px;
+  margin: 25px auto 12px;
+}
+
+
+/* =========================================================
+   17. FOOTER
+   ========================================================= */
+
+footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 25px;
+  padding: 35px var(--page-gutter);
+  border-top: 1px solid var(--line);
+  background: var(--white);
+}
+
+footer p,
+footer > span,
+footer > a:last-child {
+  color: var(--muted);
+  font-size: 10px;
+  line-height: 1.8;
+}
+
+
+/* =========================================================
+   18. SIGNUP AND PAYMENT PAGES
+   These styles support your existing forms.
+   ========================================================= */
+
+/* Page container */
+.flow {
+  max-width: var(--form-width);
+  margin: 0 auto;
+  padding: 55px var(--page-gutter) 90px;
+}
+
+.flow h1 {
+  font-size: 55px;
+}
+
+.flow h2 {
+  font-size: 26px;
+  letter-spacing: -1px;
+}
+
+/* Progress indicator */
+.steps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 25px;
+  margin-bottom: 40px;
+  color: var(--muted);
+  font-size: 10px;
+  line-height: 1.8;
+}
+
+.steps .current {
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.steps a:hover {
+  color: var(--accent);
+}
+
+/* Form layout */
+.flow-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.2fr);
+  align-items: start;
+  gap: 45px;
+  margin-top: 35px;
+}
+
+.flow-card {
+  padding: 32px;
+  border: 1px solid var(--line);
+  border-radius: 25px;
+  background: var(--white);
+  box-shadow: var(--shadow-card);
+}
+
+/* Labels */
+.flow .field {
+  display: block;
+  margin: 22px 0 8px;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+/* Text inputs */
+.flow input:not([type="radio"]):not([type="checkbox"]),
+.flow textarea,
+.flow select {
+  width: 100%;
+  min-width: 0;
+  padding: 14px;
+  border: 1px solid #dcd5e4;
+  border-radius: var(--radius-small);
+  background: var(--input-background);
+  color: var(--ink);
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+.flow input::placeholder,
+.flow textarea::placeholder {
+  color: #81798c;
+}
+
+.flow input:focus,
+.flow textarea:focus,
+.flow select:focus {
+  border-color: var(--accent);
+  outline: 2px solid #b59bd4;
+  outline-offset: 1px;
+}
+
+/* Plan selection */
+.flow fieldset {
+  min-width: 0;
+  margin: 26px 0;
+  padding: 0;
+  border: 0;
+}
+
+.flow legend {
+  margin-bottom: 12px;
+  font-size: 12px;
+}
+
+.plan-option {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 10px;
+  padding: 18px 15px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  cursor: pointer;
+}
+
+.plan-option:has(input:checked) {
+  border-color: var(--accent);
+  background: var(--lavender-soft);
+}
+
+.plan-option span {
+  flex: 1;
+  font-size: 13px;
+}
+
+.plan-option b {
+  color: var(--accent);
+  font-size: 14px;
+}
+
+.flow input[type="radio"],
+.flow input[type="checkbox"] {
+  flex-shrink: 0;
+  width: 16px;
+  height: 16px;
+  accent-color: var(--accent);
+}
+
+/* Consent and payment checkbox */
+.consent {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin: 23px 0;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.8;
+}
+
+.consent input {
+  margin-top: 3px;
+}
+
+/* Form actions */
+.flow .button {
+  width: 100%;
+  margin-top: 20px;
+}
+
+/* Information notices */
+.notice {
+  margin: 22px 0;
+  padding: 18px;
+  border: 1px solid #e4d8f2;
+  border-radius: 13px;
+  background: #f0e9f8;
+  color: #665178;
+  font-size: 12px;
+  line-height: 1.85;
+}
+
+/* Payment summary */
+.flow dl > div {
+  font-size: 12px;
+}
+
+.amount {
+  margin: 20px 0;
+  color: var(--accent);
+  font-size: 48px;
+  line-height: 1.2;
+  letter-spacing: -2px;
+}
+
+/* Confirmation message */
+.flow textarea {
+  min-height: 185px;
+  resize: vertical;
+  line-height: 1.7;
+}
+
+.flow-status {
+  color: var(--accent);
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+
+/* =========================================================
+   19. TABLET LAYOUT
+   Screens up to 1000px wide
+   ========================================================= */
+
+@media (max-width: 1000px) {
+  :root {
+    --section-space: 65px;
+  }
+
+  header nav {
+    gap: 20px;
+  }
+
+  .hero {
+    gap: 30px;
+    padding-top: 55px;
+  }
+
+  h1 {
+    font-size: 52px;
+  }
+
+  .features {
+    gap: 14px;
+  }
+
+  .feature-body {
+    padding: 23px 20px;
+  }
+
+  .video-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .video-info {
+    padding: 20px;
+  }
+
+  .media-split {
+    gap: 35px;
+  }
+
+  .withdraw-grid > div {
+    padding: 20px;
+  }
+
+  .withdraw-grid strong {
+    font-size: 26px;
+  }
+
+  .flow-layout {
+    gap: 30px;
+  }
+}
+
+
+/* =========================================================
+   20. MOBILE LAYOUT
+   Screens up to 650px wide
+   ========================================================= */
+
+@media (max-width: 650px) {
+  :root {
+    --header-height: 72px;
+    --section-space: 55px;
+  }
+
+  /* Header */
+  header {
+    gap: 12px;
+  }
+
+  header nav {
+    display: none;
+  }
+
+  .wordmark {
+    font-size: 26px;
+  }
+
+  .bolt {
+    font-size: 34px;
+  }
+
+  .nav-cta {
+    padding: 11px 17px;
+    font-size: 11px;
+  }
+
+  .nav-cta span {
+    margin-left: 10px;
+  }
+
+  /* Headings */
+  h1 {
+    font-size: clamp(43px, 10.5vw, 60px);
+  }
+
+  h2 {
+    font-size: 37px;
+  }
+
+  /* Hero */
+  .hero {
+    grid-template-columns: 1fr;
+    gap: 38px;
+    padding: 45px var(--page-gutter);
+  }
+
+  .hero-content > p {
+    font-size: 15px;
+  }
+
+  .hero-foot {
+    font-size: 8px;
+  }
+
+  .hero-photo {
+    max-width: 440px;
+    border-radius: 22px;
+  }
+
+  /* Ribbon */
+  .ribbon {
+    justify-content: space-around;
+    font-size: 9px;
+  }
+
+  .ribbon span {
+    display: none;
+  }
+
+  /* Section headings */
+  .section-top {
+    display: block;
+  }
+
+  .section-top > p {
+    max-width: none;
+    margin-top: 20px;
+  }
+
+  /* Stack main columns */
+  .features,
+  .plans,
+  .video-grid,
+  .media-split,
+  .faq,
+  .flow-layout {
+    grid-template-columns: 1fr;
+  }
+
+  /* Features */
+  .features {
+    gap: 25px;
+  }
+
+  .feature-body {
+    padding: 25px;
+  }
+
+  .feature-body p {
+    font-size: 14px;
+  }
+
+  /* Videos */
+  .video-grid {
+    gap: 25px;
+  }
+
+  .media-section {
+    border-radius: 0;
+  }
+
+  .video-frame video {
+    aspect-ratio: 3 / 4;
+    max-height: 520px;
+  }
+
+  /* Flyers and text */
+  .media-split {
+    gap: 30px;
+  }
+
+  .standalone-flyer {
+    max-width: 440px;
+  }
+
+  /* Language section */
+  .statement {
+    padding: 50px var(--page-gutter);
+  }
+
+  /* Plans */
+  .plans {
+    gap: 20px;
+  }
+
+  .plan {
+    padding: 27px;
+  }
+
+  .plan-flyer {
+    margin-bottom: 24px;
+  }
+
+  .price {
+    font-size: 44px;
+  }
+
+  /* Withdrawals */
+  .withdraw-grid strong {
+    font-size: 27px;
+  }
+
+  /* FAQ */
+  .faq {
+    gap: 30px;
+  }
+
+  /* Buttons */
+  .media-cta {
+    width: 100%;
+    max-width: none;
+  }
+
+  .join .media-cta {
+    max-width: 290px;
+  }
+
+  /* Footer */
+  footer {
+    gap: 16px;
+  }
+
+  footer p {
+    flex-basis: 100%;
+    margin: 0;
+  }
+
+  footer > span {
+    flex: 1;
+  }
+
+  /* Signup and payment */
+  .flow {
+    padding: 35px var(--page-gutter) 60px;
+  }
+
+  .flow h1 {
+    font-size: 43px;
+  }
+
+  .flow-layout {
+    gap: 20px;
+  }
+
+  .flow-card {
+    padding: 24px;
+  }
+
+  .steps {
+    gap: 15px;
+    font-size: 9px;
+  }
+}
+
+
+/* =========================================================
+   21. SMALL PHONES
+   Screens up to 380px wide
+   ========================================================= */
+
+@media (max-width: 380px) {
+  h1 {
+    font-size: 39px;
+  }
+
+  h2 {
+    font-size: 32px;
+  }
+
+  .button {
+    gap: 16px;
+    padding: 16px 20px;
+  }
+
+  .nav-cta {
+    padding: 10px 12px;
+  }
+
+  .wordmark {
+    font-size: 23px;
+  }
+
+  .price {
+    font-size: 38px;
+  }
+
+  .price small {
+    display: block;
+    margin: 10px 0 0;
+  }
+
+  .plan,
+  .flow-card {
+    padding: 20px;
+  }
+
+  .withdraw-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .bonus-numbers {
+    gap: 25px;
+  }
+
+  .bonus-numbers strong {
+    font-size: 44px;
+  }
+
+  .flow h1 {
+    font-size: 38px;
+  }
+
+  .amount {
+    font-size: 42px;
+  }
+}
+
+
+/* =========================================================
+   22. REDUCED-MOTION ACCESSIBILITY
+   Respects visitors who disable animation on their devices.
+   ========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+
+  .button:hover {
+    transform: none;
+  }
+}

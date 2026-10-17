@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f8f7f4">
+<meta name="robots" content="noindex">
+<title>Signup — TUNEVA</title>
+<link rel="icon" href="assets/icon.svg">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<header>
+<a class="wordmark" href="index.html">
+<span class="bolt">ϟ</span> Tuneva<span class="dot">.</span>
+</a>
+<a class="nav-cta" href="index.html">← Homepage</a>
+</header>
+<main class="flow">
+<div class="steps">
+<a href="index.html">01 / DISCOVER</a>
+<span class="current">02 / YOUR DETAILS</span>
+<span>03 / PAYMENT</span>
+</div>
+<div class="eyebrow">LET’S GET YOU STARTED</div>
+<h1>Your next step.<br>
+<em>Starts here.</em>
+</h1>
+<div class="flow-layout">
+<div>
+<p>Tell us a little about yourself and choose your TUNEVA level.</p>
+<div class="notice">This is a registration request, not a working account. No password is needed. You’ll confirm payment with the promoter on Telegram.</div>
+<p class="fineprint">Your details stay in this browser tab while you complete the steps. They are not sent to the promoter until you copy and send your request through Telegram. Closing this tab clears the session.</p>
+</div>
+<form id="signup-form" class="flow-card">
+<h2>Your details</h2>
+<label class="field" for="full-name">Full name</label>
+<input id="full-name" name="name" autocomplete="name" required minlength="2" maxlength="100" placeholder="Your full name">
+<label class="field" for="email">Email address</label>
+<input id="email" name="email" type="email" autocomplete="email" required maxlength="160" placeholder="you@example.com">
+<label class="field" for="phone">Phone number</label>
+<input id="phone" name="phone" type="tel" autocomplete="tel" required minlength="7" maxlength="25" pattern="[+0-9 ()-]{7,25}" placeholder="e.g. +234 801 234 5678">
+<fieldset>
+<legend>Choose your level</legend>
+<label class="plan-option">
+<input type="radio" name="plan" value="pro" checked>
+<span>TUNEVA Pro</span>
+<b>₦9,000</b>
+</label>
+<label class="plan-option">
+<input type="radio" name="plan" value="max">
+<span>TUNEVA Max</span>
+<b>₦14,000</b>
+</label>
+</fieldset>
+<label class="consent">
+<input type="checkbox" required>
+<span>I understand that details provided are correct and will be used for registration purposes.</span>
+</label>
+<button class="button gold" type="submit">Continue to payment <span>↗</span>
+</button>
+<p id="form-status" class="flow-status" role="status">
+</p>
+</form>
+</div>
+</main>
+<footer>
+<span>© 2026 · TUNEVA independent promotional guide</span>
+<a href="index.html">Return home ↑</a>
+</footer>
+<script src="js/settings.js">
+</script>
+<script src="js/flow.js" defer>
+</script>
+</body>
+</html>
